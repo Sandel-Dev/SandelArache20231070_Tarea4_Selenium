@@ -18,8 +18,10 @@ Y ejecutar en la terminal los comandos:
 
 cd selenium_test
 
-(Lo que seria ejecutar el pytest desde la carpeta de "selenium_test") 
+(Lo que te mueve a la carpeta donde están todas las pruebas de Selenium,
+ junto con su configuración y asi pytest puede encontrarlas correctamente 
+ y ejecutar el proyecto sin warnings) 
 
 py -m pytest -v --html=reports/report.html --self-contained-html ; start reports/report.html 
 
-(para que tanto las pruebas selenium y el visualizar los resultados sea automatico)
+(para que se hagan las pruebas de selenium y automaticamente te abra el html con los resultados de las pruebass)
