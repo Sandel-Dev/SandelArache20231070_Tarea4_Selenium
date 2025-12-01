@@ -14,7 +14,11 @@ Sistema web sencillo para gestión de tareas con:
 
 Tener instalado Python 3
 
-Y ejecutar en la terminal el comando: 
+Y ejecutar en la terminal los comandos:
+
+cd selenium_test
+
+(Lo que seria ejecutar el pytest desde la carpeta de "selenium_test") 
 
 py -m pytest -v --html=reports/report.html --self-contained-html ; start reports/report.html 
 

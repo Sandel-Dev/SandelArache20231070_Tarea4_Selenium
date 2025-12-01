@@ -23,16 +23,16 @@ def limpiar_tareas_usuario_selenium(driver):
     driver.refresh()
     time.sleep(1)
 
-def test_CT06_lista_vacia(driver):
-    """CT06 - Visualizar lista de tareas vacía para el usuario selenium"""
+def test_TC06_lista_vacia(driver):
+    """TC06 - Visualizar lista de tareas vacía para el usuario selenium"""
     limpiar_tareas_usuario_selenium(driver)
     tasks_page = login_and_go_to_tasks(driver)
 
     assert tasks_page.get_task_count() == 0
     assert tasks_page.is_empty_message_visible()
 
-def test_CT07_crear_tarea_valida(driver):
-    """CT07 - Crear tarea con datos válidos"""
+def test_TC07_crear_tarea_valida(driver):
+    """TC07 - Crear tarea con datos válidos"""
     limpiar_tareas_usuario_selenium(driver)
     tasks_page = login_and_go_to_tasks(driver)
 
@@ -45,8 +45,8 @@ def test_CT07_crear_tarea_valida(driver):
 
     assert tasks_page.get_task_count() == initial_count + 1
 
-def test_CT08_crear_tarea_campos_vacios(driver):
-    """CT08 - Intentar crear tarea con campos vacíos"""
+def test_TC08_crear_tarea_campos_vacios(driver):
+    """TC08 - Intentar crear tarea con campos vacíos"""
     limpiar_tareas_usuario_selenium(driver)
     tasks_page = login_and_go_to_tasks(driver)
 
@@ -59,8 +59,8 @@ def test_CT08_crear_tarea_campos_vacios(driver):
 
     assert tasks_page.get_task_count() == initial_count
 
-def test_CT09_editar_tarea(driver):
-    """CT09 - Editar una tarea existente"""
+def test_TC09_editar_tarea(driver):
+    """TC09 - Editar una tarea existente"""
     limpiar_tareas_usuario_selenium(driver)
     tasks_page = login_and_go_to_tasks(driver)
 
@@ -82,8 +82,8 @@ def test_CT09_editar_tarea(driver):
     first_row_name = tasks_page.get_first_task_name()
     assert first_row_name == "Tarea Editada"
 
-def test_CT10_eliminar_tarea_confirmando(driver):
-    """CT10 - Eliminar una tarea confirmando la acción"""
+def test_TC10_eliminar_tarea_confirmando(driver):
+    """TC10 - Eliminar una tarea confirmando la acción"""
     limpiar_tareas_usuario_selenium(driver)
     tasks_page = login_and_go_to_tasks(driver)
 
@@ -103,8 +103,8 @@ def test_CT10_eliminar_tarea_confirmando(driver):
 
     assert tasks_page.get_task_count() == initial_count - 1
 
-def test_CT11_cancelar_eliminacion(driver):
-    """CT11 - Cancelar la eliminación de una tarea (no debe borrarse)"""
+def test_TC11_cancelar_eliminacion(driver):
+    """TC11 - Cancelar la eliminación de una tarea (no debe borrarse)"""
     limpiar_tareas_usuario_selenium(driver)
     tasks_page = login_and_go_to_tasks(driver)
 

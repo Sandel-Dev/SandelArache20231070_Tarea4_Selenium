@@ -5,8 +5,8 @@ VALID_USER = "selenium"
 VALID_PASSWORD = "1234"
 
 
-def test_CT01_login_exitoso(driver):
-    """CT01 - Login exitoso con credenciales válidas (usuario predeterminado)"""
+def test_TC01_login_exitoso(driver):
+    """TC01 - Login exitoso con credenciales válidas (usuario predeterminado)"""
     login = LoginPage(driver)
 
     login.login(VALID_USER, VALID_PASSWORD)
@@ -15,8 +15,8 @@ def test_CT01_login_exitoso(driver):
     assert "tasks" in driver.current_url.lower()
 
 
-def test_CT02_login_incorrecto(driver):
-    """CT02 - Login con contraseña incorrecta"""
+def test_TC02_login_incorrecto(driver):
+    """TC02 - Login con contraseña incorrecta"""
     login = LoginPage(driver)
 
     login.login(VALID_USER, "wrong-password")
@@ -25,8 +25,8 @@ def test_CT02_login_incorrecto(driver):
     assert "incorrect" in login.get_login_error().lower()
 
 
-def test_CT03_login_campos_vacios(driver):
-    """CT03 - Login fallido por campos vacíos"""
+def test_TC03_login_campos_vacios(driver):
+    """TC03 - Login fallido por campos vacíos"""
     login = LoginPage(driver)
 
     login.login("", "")
