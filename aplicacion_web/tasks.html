@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tareas - Sistema de Tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container" id="tasksPage">
+    <header class="header">
+      <h1>Gestión de Tareas</h1>
+      <button id="btnLogout" class="btn-secondary">Cerrar sesión</button>
+    </header>
+
+    <section class="filter-section">
+      <label for="taskFilter">Buscar tarea:</label>
+      <input type="text" id="taskFilter" placeholder="Buscar por nombre..." />
+      <button id="btnFilter" class="btn-secondary">Filtrar</button>
+      <button id="btnClearFilter" class="btn-secondary">Limpiar</button>
+    </section>
+
+    <section class="actions-section">
+      <button id="btnAddTask">Agregar tarea</button>
+    </section>
+
+    <section id="taskFormSection" class="form-section hidden">
+      <h2 id="taskFormTitle">Crear tarea</h2>
+
+      <form id="taskForm">
+        
+        <input type="hidden" id="taskId" />
+
+        <div class="form-group">
+          <label for="taskName">Nombre</label>
+          <input type="text" id="taskName" />
+        </div>
+
+        <div class="form-group">
+          <label for="taskDescription">Descripción</label>
+          <textarea id="taskDescription" rows="3"></textarea>
+        </div>
+
+        <div id="formError" class="error-message"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="btnSaveTask">Guardar</button>
+          <button type="button" id="btnCancelEdit" class="btn-secondary">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <p id="emptyMessage" class="empty-message hidden">
+        No hay tareas registradas.
+      </p>
+
+      <table id="taskTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="taskTableBody">
+          
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

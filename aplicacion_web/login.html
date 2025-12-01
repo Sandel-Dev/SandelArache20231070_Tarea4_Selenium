@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - Sistema de Tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Sistema de Tareas</h1>
+
+    <h2>Iniciar sesión</h2>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" />
+      </div>
+
+      <button type="submit" id="btnLogin">Iniciar sesión</button>
+
+      <div id="loginError" class="error-message"></div>
+    </form>
+
+    <p style="margin-top:20px; text-align:center;">
+      ¿No tienes cuenta? 
+      <button id="openRegister" class="btn-secondary">Registrarse</button>
+    </p>
+  </div>
+
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeRegister" class="modal-close">&times;</span>
+      <h2>Crear cuenta</h2>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="newUsername">Nuevo usuario</label>
+          <input type="text" id="newUsername" />
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">Contraseña</label>
+          <input type="password" id="newPassword" />
+        </div>
+
+        <div class="form-group">
+          <label for="newPasswordConfirm">Confirmar contraseña</label>
+          <input type="password" id="newPasswordConfirm" />
+        </div>
+
+        <div id="registerError" class="error-message"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="btnRegister">Crear cuenta</button>
+          <button type="button" id="cancelRegister" class="btn-secondary">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
