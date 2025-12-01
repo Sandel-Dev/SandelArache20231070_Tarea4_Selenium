@@ -1,51 +1,80 @@
 from selenium.webdriver.common.by import By
-import time
-
 
 class LoginPage:
     def __init__(self, driver):
         self.driver = driver
 
-    username_input = (By.ID, "username")
-    password_input = (By.ID, "password")
-    btn_login = (By.ID, "btnLogin")
-    login_error = (By.ID, "loginError")
+    def set_username(self, username: str):
+        username_input = self.driver.find_element(By.ID, "username")
+        username_input.clear()
+        username_input.send_keys(username)
 
-    btn_open_register = (By.ID, "openRegister")
-    register_modal = (By.ID, "registerModal")
-    new_user_input = (By.ID, "newUsername")
-    new_pass_input = (By.ID, "newPassword")
-    confirm_pass_input = (By.ID, "newPasswordConfirm")
-    btn_register = (By.ID, "btnRegister")
-    register_error = (By.ID, "registerError")
+    def set_password(self, password: str):
+        password_input = self.driver.find_element(By.ID, "password")
+        password_input.clear()
+        password_input.send_keys(password)
 
-    def login(self, username, password):
-        self.driver.find_element(*self.username_input).clear()
-        self.driver.find_element(*self.username_input).send_keys(username)
+    def click_login(self):
+        btn_login = self.driver.find_element(By.ID, "btnLogin")
+        btn_login.click()
 
-        self.driver.find_element(*self.password_input).clear()
-        self.driver.find_element(*self.password_input).send_keys(password)
+    def login(self, username: str, password: str):
+        """Completa el formulario de login y hace clic en Iniciar sesión."""
+        self.set_username(username)
+        self.set_password(password)
+        self.click_login()
 
-        self.driver.find_element(*self.btn_login).click()
+    def get_error_message(self) -> str:
+        """Devuelve el mensaje de error de login (si existe)."""
+        try:
+            el = self.driver.find_element(By.ID, "loginError")
+            return el.text.strip()
+        except Exception:
+            return ""
 
-    def abrir_modal_registro(self):
-        self.driver.find_element(*self.btn_open_register).click()
-        time.sleep(0.5)
+    def open_register_modal(self):
+        """Abre el modal de registro haciendo clic en el botón 'Registrarse'."""
+        btn_open = self.driver.find_element(By.ID, "openRegister")
+        btn_open.click()
 
-    def registrar_usuario(self, username, pass1, pass2):
-        self.driver.find_element(*self.new_user_input).clear()
-        self.driver.find_element(*self.new_user_input).send_keys(username)
+    def set_new_username(self, username: str):
+        el = self.driver.find_element(By.ID, "newUsername")
+        el.clear()
+        el.send_keys(username)
 
-        self.driver.find_element(*self.new_pass_input).clear()
-        self.driver.find_element(*self.new_pass_input).send_keys(pass1)
+    def set_new_password(self, password: str):
+        el = self.driver.find_element(By.ID, "newPassword")
+        el.clear()
+        el.send_keys(password)
 
-        self.driver.find_element(*self.confirm_pass_input).clear()
-        self.driver.find_element(*self.confirm_pass_input).send_keys(pass2)
+    def set_new_password_confirm(self, password: str):
+        el = self.driver.find_element(By.ID, "newPasswordConfirm")
+        el.clear()
+        el.send_keys(password)
 
-        self.driver.find_element(*self.btn_register).click()
+    def click_register(self):
+        btn = self.driver.find_element(By.ID, "btnRegister")
+        btn.click()
 
-    def get_login_error(self):
-        return self.driver.find_element(*self.login_error).text
+    def cancel_register(self):
+        btn = self.driver.find_element(By.ID, "cancelRegister")
+        btn.click()
 
-    def get_register_error(self):
-        return self.driver.find_element(*self.register_error).text
+    def register(self, username: str, password: str, confirm: str):
+        """
+        Flujo completo de registro:
+        abre el modal, llena los campos y hace clic en 'Crear cuenta'.
+        """
+        self.open_register_modal()
+        self.set_new_username(username)
+        self.set_new_password(password)
+        self.set_new_password_confirm(confirm)
+        self.click_register()
+
+    def get_register_error(self) -> str:
+        """Devuelve el mensaje de error del formulario de registro (si existe)."""
+        try:
+            el = self.driver.find_element(By.ID, "registerError")
+            return el.text.strip()
+        except Exception:
+            return ""
